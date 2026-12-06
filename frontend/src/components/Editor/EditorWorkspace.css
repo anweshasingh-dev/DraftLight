@@ -387,15 +387,15 @@
     linear-gradient(90deg, rgba(119, 108, 82, 0.035) 1px, transparent 1px),
     #ebe7dc;
   background-size: 28px 100%;
-  padding: 16px clamp(18px, 3vw, 46px) 0;
+  padding: 0;
 }
 
 .editor-page {
   background: #f8f4ea;
   border: 1px solid #d2c9b9;
-  border-radius: 15px 15px 0 0;
+  border-radius: 0;
   box-shadow: 0 12px 35px rgba(49, 43, 31, 0.1);
-  max-width: 790px;
+  max-width: none;
   min-height: max(100%, 710px);
   padding: 32px clamp(42px, 5vw, 70px) 86px;
 }
@@ -502,15 +502,46 @@
   bottom: 14px;
   box-shadow: 0 7px 22px rgba(62, 54, 39, 0.14);
   display: flex;
-  gap: 16px;
+  gap: 8px;
   justify-content: center;
   left: 50%;
   min-height: 52px;
-  padding: 0 22px;
+  padding: 0 14px;
   position: absolute;
   transform: translateX(-50%);
   white-space: nowrap;
   width: min(650px, calc(100% - 62px));
+}
+
+.formatting-button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 7px;
+  color: #293a32;
+  display: inline-flex;
+  flex: 0 0 auto;
+  height: 32px;
+  justify-content: center;
+  padding: 0;
+  width: 30px;
+}
+
+.formatting-button:hover:not(:disabled),
+.formatting-button[aria-pressed='true'] {
+  background: #e7ead9;
+  color: #162a21;
+}
+
+.formatting-button:focus-visible,
+.formatting-more-menu button:focus-visible {
+  outline: 2px solid #6f815e;
+  outline-offset: 1px;
+}
+
+.formatting-button:disabled {
+  cursor: default;
+  opacity: 0.32;
 }
 
 .formatting-toolbar b {
@@ -521,8 +552,47 @@
 
 .toolbar-divider {
   background: #ddd5c8;
+  flex: 0 0 auto;
   height: 25px;
   width: 1px;
+}
+
+.toolbar-more {
+  display: inline-flex;
+  position: relative;
+}
+
+.formatting-more-menu {
+  background: #fbf8f0;
+  border: 1px solid #d6cdbf;
+  border-radius: 12px;
+  bottom: calc(100% + 12px);
+  box-shadow: 0 10px 28px rgba(49, 43, 31, 0.18);
+  display: grid;
+  gap: 3px;
+  padding: 6px;
+  position: absolute;
+  right: 0;
+  width: 158px;
+  z-index: 3;
+}
+
+.formatting-more-menu button {
+  align-items: center;
+  background: transparent;
+  border: 0;
+  border-radius: 8px;
+  color: #293a32;
+  display: flex;
+  font-family: var(--font-ui);
+  font-size: 12px;
+  gap: 9px;
+  padding: 9px 10px;
+  text-align: left;
+}
+
+.formatting-more-menu button:hover {
+  background: #e7ead9;
 }
 
 .editor-statusbar {
@@ -550,9 +620,12 @@
   }
 
   .formatting-toolbar {
-    gap: 11px;
-    overflow: hidden;
-    padding: 0 16px;
+    gap: 5px;
+    padding: 0 10px;
+  }
+
+  .formatting-button {
+    width: 28px;
   }
 }
 
