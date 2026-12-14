@@ -72,6 +72,7 @@ Implemented project creation, selection, editing, renaming, deletion, timestamps
 - The companion area displays the summary, unfinished or unclear areas, and a few practical next steps.
 - Loading, empty, offline, invalid-response, and retry states are accessible and non-blocking.
 - Suggestions remain visually distinct from user content.
+- Each next step can be copied as plain text, with accessible success and recoverable clipboard failure states.
 - No suggestion changes the project unless the user takes an explicit action.
 - The workflow is phrased generically and works without project categories.
 

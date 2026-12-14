@@ -6,6 +6,7 @@ import {
   CheckSquare,
   ChevronUp,
   Cpu,
+  Copy,
   FileText,
   Lightbulb,
   ListTodo,
@@ -20,6 +21,71 @@ import './CompanionPanel.css';
 function getWordCount(content) {
   const trimmed = content.trim();
   return trimmed ? trimmed.split(/\s+/).length : 0;
+}
+
+function NextStepCard({ step, index }) {
+  const [copyStatus, setCopyStatus] = useState('idle');
+  const copyRequestRef = useRef(null);
+
+  useEffect(() => {
+    setCopyStatus('idle');
+    copyRequestRef.current = null;
+    return () => {
+      copyRequestRef.current = null;
+    };
+  }, [step]);
+
+  async function handleCopy() {
+    if (copyRequestRef.current) return;
+    const token = Symbol('copy-step');
+    copyRequestRef.current = token;
+    setCopyStatus('copying');
+
+    try {
+      if (!navigator.clipboard?.writeText) {
+        setCopyStatus('unavailable');
+        return;
+      }
+      await navigator.clipboard.writeText(
+        [step.title, step.description, step.action].join('\n\n'),
+      );
+      if (copyRequestRef.current === token) setCopyStatus('success');
+    } catch {
+      if (copyRequestRef.current === token) setCopyStatus('error');
+    } finally {
+      if (copyRequestRef.current === token) copyRequestRef.current = null;
+    }
+  }
+
+  const feedback = {
+    success: 'Step copied.',
+    unavailable: 'Clipboard access is unavailable. Select the step text and copy it manually.',
+    error: 'Could not copy this step. Try again, or select the text and copy it manually.',
+  }[copyStatus] ?? '';
+
+  return (
+    <li>
+      <span>{String(index + 1).padStart(2, '0')}</span>
+      <div>
+        <strong>{step.title}</strong>
+        <p>{step.description}</p>
+        <small>{step.action}</small>
+        <button
+          type="button"
+          className="secondary-action step-copy-action"
+          aria-label={`Copy step: ${step.title}`}
+          disabled={copyStatus === 'copying'}
+          onClick={handleCopy}
+        >
+          <Copy size={13} aria-hidden="true" />
+          {copyStatus === 'copying' ? 'Copying...' : 'Copy step'}
+        </button>
+        <p className="copy-feedback" role="status" aria-live="polite" aria-atomic="true">
+          {feedback}
+        </p>
+      </div>
+    </li>
+  );
 }
 
 function CompanionPanel({
@@ -239,14 +305,7 @@ function CompanionPanel({
               </div>
               <ol className="direction-list">
                 {analysis.next_steps.map((step, index) => (
-                  <li key={`${index}-${step.title}`}>
-                    <span>{String(index + 1).padStart(2, '0')}</span>
-                    <div>
-                      <strong>{step.title}</strong>
-                      <p>{step.description}</p>
-                      <small>{step.action}</small>
-                    </div>
-                  </li>
+                  <NextStepCard key={`${index}-${step.title}`} step={step} index={index} />
                 ))}
               </ol>
             </section>

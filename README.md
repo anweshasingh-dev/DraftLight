@@ -30,6 +30,7 @@ Currently implemented:
 - Validated continuation analysis with a summary, unfinished areas, and three practical next steps.
 - Companion loading, cancellation, retry, stale-result, and failure states.
 - Read-only AI guidance that never changes project content or persists analysis.
+- Copy individual next steps with accessible success, retry, and manual-copy feedback.
 
 ## Run the Development Environment
 
